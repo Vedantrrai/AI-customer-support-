@@ -10,9 +10,11 @@ import {
   X,
   MessageSquare,
   AlertCircle,
-  Clock
+  Clock,
+  Download
 } from 'lucide-react';
 import { formatMarkdown } from '../../utils/formatMarkdown';
+import { downloadTranscript } from '../../utils/transcriptExport';
 
 export function EscalationQueue({ selectedTicketId, onClearSelectedTicket }) {
   const [tickets, setTickets] = useState([]);
@@ -441,8 +443,33 @@ export function EscalationQueue({ selectedTicketId, onClearSelectedTicket }) {
                 gap: '12px'
               }}
             >
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                Live Chat Transcript
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                  Live Chat Transcript
+                </div>
+
+                {ticketDetails?.ticket && (
+                  <button
+                    onClick={() => downloadTranscript(ticketDetails.ticket, ticketDetails.messages)}
+                    id="export-transcript-btn"
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      background: 'var(--bg-secondary)',
+                      border: '1px solid var(--border-light)',
+                      color: 'var(--text-primary)',
+                      fontSize: '0.72rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px'
+                    }}
+                  >
+                    <Download size={12} />
+                    Export Transcript
+                  </button>
+                )}
               </div>
 
               {!ticketDetails ? (
